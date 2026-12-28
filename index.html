@@ -1367,7 +1367,7 @@ function handleSubmit(event) {
   const email = document.getElementById('email').value.trim();
   const subject = document.getElementById('subject').value.trim() || 'Mane House enquiry';
   const message = document.getElementById('message').value.trim();
-  const body = 'Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message;
+  const body = ['Name: ' + name, 'Email: ' + email, '', message].join(String.fromCharCode(10));
   const mailto = 'mailto:tamrakarbishesh12@gmail.com?subject=' +
     encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   window.location.href = mailto;
