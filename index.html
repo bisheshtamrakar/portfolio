@@ -913,10 +913,7 @@
   <div class="hero-image">
     <div class="hero-img-frame">
       <img src="img/bishesh.jpg" alt="Bishesh Tamrakar">
-      <div class="ph">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        Your portrait photo here
-      </div>
+
     </div>
     <div class="hero-tag">Copper &amp; Brass Repousé</div>
   </div>
@@ -968,10 +965,7 @@
           <div class="family-card">
             <div class="family-img-frame">
               <img src="img/baa.jpg" alt="Grandfather Tamrakar">
-              <div class="ph">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                Grandfather's photo
-              </div>
+
             </div>
             <div class="family-name">Shankar Tamrakar</div>
             <div class="family-role"> Founder of Mane House · Master Craftsman · </div>
@@ -979,10 +973,7 @@
           <div class="family-card">
             <div class="family-img-frame">
               <img src="img/dad.jpg" alt="Binod Tamrakar">
-              <div class="ph">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                Father's photo
-              </div>
+
             </div>
             <div class="family-name">Binod Tamrakar</div>
             <div class="family-role"> Co-Founder · Mane House · Master Craftsman</div>
@@ -994,10 +985,7 @@
     <div class="about-image-col">
       <div class="about-img-frame">
         <img src="img/factory.jpg" alt="Mane House workshop">
-        <div class="ph">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Workshop or craft process photo
-        </div>
+
       </div>
       <p class="img-caption">Mane House workshop · Patan, Lalitpur</p>
     </div>
@@ -1327,26 +1315,29 @@
         </li>
       </ul>
     </div>
-    <!-- <div>
-      <div class="form-group">
-        <label class="form-label" for="name">Your name</label>
-        <input type="text" id="name" class="form-input" placeholder="e.g. Sarah Johnson">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="email">Email address</label>
-        <input type="email" id="email" class="form-input" placeholder="you@email.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="subject">Enquiry type</label>
-        <input type="text" id="subject" class="form-input" placeholder="e.g. Custom repousé commission">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="message">Message</label>
-        <textarea id="message" class="form-textarea" placeholder="Tell me about your project, preferred size, motif, or any questions..."></textarea>
-      </div>
-      <button class="form-submit" onclick="handleSubmit()">Send message</button>
+    <div>
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Your name</label>
+          <input type="text" id="name" class="form-input" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input type="email" id="email" class="form-input" placeholder="you@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="subject">Enquiry type</label>
+          <input type="text" id="subject" class="form-input" placeholder="e.g. Custom repoussé commission" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea id="message" class="form-textarea" placeholder="Tell us about your project, preferred size, motif, or any questions..." required></textarea>
+        </div>
+        <button class="form-submit" type="submit">Send enquiry by email</button>
+        <p class="form-note" style="font-size:12px;color:var(--ink-muted);margin-top:12px;">This opens your email app with your enquiry ready to send.</p>
+      </form>
     </div>
-  </div> -->
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -1367,15 +1358,19 @@ function closeMobileMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
   document.body.style.overflow = '';
 }
-function handleSubmit() {
+function handleSubmit(event) {
+  event.preventDefault();
+  const form = document.getElementById('contactForm');
+  if (!form.reportValidity()) return;
+
   const name = document.getElementById('name').value.trim();
   const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value.trim() || 'Mane House enquiry';
   const message = document.getElementById('message').value.trim();
-  if (!name || !email || !message) {
-    alert('Please fill in your name, email, and message.');
-    return;
-  }
-  alert('Thank you, ' + name + '! Bishesh will be in touch soon from Mane House.');
+  const body = 'Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message;
+  const mailto = 'mailto:tamrakarbishesh12@gmail.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.location.href = mailto;
 }
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {
